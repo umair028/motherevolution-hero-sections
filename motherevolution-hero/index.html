@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOTHERevolution™ | Revaluing the Work of Mothers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Roboto+Condensed:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="hero.css?v=25">
+  <script src="stops.js?v=20" defer></script>
+  <script src="hero.js?v=26" defer></script>
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+
+<!-- Hero: copy from here to "end of hero" into the site -->
+<section class="mr-hero" aria-labelledby="mr-title">
+
+  <header class="mr-nav">
+    <button class="mr-nav__toggle" type="button" aria-expanded="false" aria-controls="mr-menu">Menu</button>
+    <nav class="mr-nav__links" id="mr-menu" aria-label="Main">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#about">About</a>
+      <a href="#exhibit">Exhibit</a>
+      <a href="#film">Film</a>
+      <a href="#resources">Resources</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="mr-nav__partner" href="#partner">
+      <svg viewBox="0 -2 280 50" preserveAspectRatio="none" aria-hidden="true"><path d="M0-2V0C9 0 14 3 18 10L32 38C36 45 41 48 50 48H230C239 48 244 45 248 38L262 10C266 3 271 0 280 0V-2Z"/></svg>
+      <span>Partner With Us</span>
+    </a>
+    <a class="mr-nav__search" href="#search" aria-label="Search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    </a>
+  </header>
+
+  <h1 class="mr-title" id="mr-title" aria-label="MOTHERevolution™">
+    <span class="mr-title__mother" aria-hidden="true">MOTHER</span><span class="mr-title__evolution" aria-hidden="true">EVOLUTION<sup>™</sup></span>
+  </h1>
+
+  <div class="mr-main">
+    <div class="mr-lead">
+      <p>We reveal Mothers' work for what it is and ask those who benefit from it to support it - OUT LOUD.</p>
+      <div class="mr-actions">
+        <a class="mr-button" href="#exhibit">Explore the Exhibit</a>
+        <button class="mr-spin" type="button" data-spin>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></svg>
+          <span>Spin the globe</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mr-stage"><div class="mr-stage__shadow"></div><!-- hero.js adds the globe here --></div>
+    <div class="mr-pile"><!-- hero.js adds the photos here --></div>
+
+    <div class="mr-caption">
+      <p class="mr-caption__word" data-word>&nbsp;</p>
+      <div class="mr-caption__nav">
+        <button type="button" data-prev aria-label="Previous country"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+        <button type="button" data-next aria-label="Next country"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+      </div>
+      <p class="mr-caption__line" data-line>&nbsp;</p>
+      <p class="mr-caption__credit" data-credit></p>
+    </div>
+
+    <p class="mr-tip" aria-hidden="true"></p>
+    <p class="mr-sr" aria-live="polite" data-live></p>
+  </div>
+</section>
+<!-- end of hero -->
+
+</body>
+</html>

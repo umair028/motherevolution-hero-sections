@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOTHERevolution™ | Revaluing the Work of Mothers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+  <link rel="stylesheet" href="spiral.css?v=5">
+  <link rel="stylesheet" href="hero.css?v=25">
+  <script src="photos.js?v=2" defer></script>
+  <script src="spiral.js?v=4" defer></script>
+  <script src="map.js?v=1" defer></script>
+  <script src="nav.js?v=5" defer></script>
+  <script src="logo.js?v=1" defer></script>
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+
+<!-- Hero: copy from here to "end of hero" into the site -->
+<div class="hero">
+  <header class="nav">
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links"><i aria-hidden="true"></i>Menu</button>
+    <nav class="nav__links" id="nav-links" aria-label="Main">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#about">About</a>
+      <a href="#exhibit">Exhibit</a>
+      <a href="#film">Film</a>
+      <a href="#resources">Resources</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav__partner" href="#partner">Partner With Us <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+  </header>
+
+  <section class="spiral" tabindex="0"
+           aria-label="Photo spiral. Drag, scroll or use the arrow keys to turn it. Space pauses it.">
+    <!-- The canvas is added here by spiral.js. The photos are listed in photos.js. -->
+    <svg class="hero__map" viewBox="0 0 1000 520" aria-hidden="true"><path/></svg>
+    <p class="spiral__count" aria-hidden="true"><span data-current>01</span><i></i><span data-total>10</span></p>
+  </section>
+
+  <p class="hero__logo">MOTHER<span>EVOLUTION</span><sup>™</sup></p>
+
+  <div class="hero__title">
+    <h1>Revaluing <br>the Work <br>of Mothers</h1>
+    <p class="hero__links">
+      <a class="hero__button" href="#exhibit">See Full Exhibit</a>
+      <a class="hero__link" href="#film">Watch Full Film (15 min.)</a>
+    </p>
+  </div>
+
+  <p class="hero__statement">We reveal Mothers' work for what it is and ask those who benefit from it to support it - OUT LOUD.</p>
+</div>
+<!-- end of hero -->
+
+</body>
+</html>

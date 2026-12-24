@@ -1,0 +1,334 @@
+/* Everything is scoped to .mr-hero, so it won't touch the rest of the site. */
+.mr-hero {
+  --ink: #121414;
+  --ink-soft: #46535f;
+  --paper: #fffdf8;                      /* the notch */
+  --side: clamp(18px, 4vw, 64px);
+  --lato: Lato, "Helvetica Neue", Arial, sans-serif;
+  --condensed: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 0 var(--side) clamp(20px, 3.6vh, 40px);
+  overflow: hidden;
+  background: radial-gradient(ellipse 42% 56% at 50% 58%, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0)), url(pattern.svg?v=2) top center / cover, #bfd2e8; /* pattern.svg: the folded triangles from the Figma hero */
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--lato);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mr-hero, .mr-hero *, .mr-hero *::before, .mr-hero *::after { box-sizing: border-box; }
+.mr-hero :is(p, h1) { margin: 0; }
+.mr-hero button { font: inherit; color: inherit; cursor: pointer; }
+.mr-hero a { color: inherit; }
+.mr-hero :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.mr-hero svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.mr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Menu: three links, the notch, three links ---------- */
+
+.mr-nav {
+  --notch: 280px;
+  position: relative;
+  z-index: 10;
+  align-self: stretch;
+  height: 56px;
+  margin: 0 calc(-1 * var(--side));
+  font: 400 1.0625rem/1.2 var(--condensed);
+}
+
+.mr-nav a { text-decoration: none; }
+
+.mr-nav__links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) var(--notch) repeat(3, 1fr);
+  align-items: center;
+  justify-items: center;
+  height: 100%;
+  padding: 0 44px;
+}
+
+.mr-nav__links a:nth-child(4) { grid-column: 5; }
+.mr-nav__links a, .mr-nav__partner span { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 5px) / 0 1px no-repeat; transition: background-size 0.35s var(--out); }
+.mr-nav__links a { padding: 8px 0; }
+.mr-nav__links a:hover, .mr-nav__partner:hover span { background-size: 100% 1px; }
+.mr-nav__links a[aria-current] { font-weight: 700; }
+
+.mr-nav__partner {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: var(--notch);
+  height: 100%;
+  translate: -50%;
+}
+
+/* Starts 2px above the page edge, so no seam shows along the top */
+.mr-nav__partner svg { position: absolute; left: 0; top: -2px; width: 100%; height: calc(100% + 2px); fill: var(--paper); stroke: none; }
+.mr-nav__partner span { position: relative; padding: 6px 0; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+.mr-hero .mr-nav__partner:focus-visible { outline: none; }
+.mr-nav__partner:focus-visible span { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.mr-nav__search { position: absolute; right: 20px; top: 8px; display: grid; place-items: center; width: 40px; height: 40px; }
+.mr-nav__search svg { width: 21px; }
+.mr-nav__toggle { display: none; }
+
+/* ---------- Wordmark: the two halves slide in and meet ---------- */
+
+.mr-title {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: baseline;
+  margin: clamp(12px, 2.6vh, 28px) 0 0 !important;
+  font: 300 clamp(2rem, min(7.8vw, 12.4vh), 7rem)/1 var(--lato);
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.mr-title span { display: block; animation: mr-meet 1.9s var(--out) backwards; }
+.mr-title__mother { --from: -70vw; }
+.mr-title__evolution { --from: 70vw; font-size: 0.495em; letter-spacing: 0.18em; }
+.mr-title sup { margin-left: -0.05em; font-size: 0.42em; letter-spacing: 0; vertical-align: 0.55em; line-height: 0; }
+
+@keyframes mr-meet { from { transform: translateX(var(--from)); } }
+
+/* ---------- Layout: words, globe, photo; the globe stands under the wordmark ---------- */
+
+.mr-main {
+  --globe-size: min(37vw, 100svh - 252px, 680px);
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template: "lead stage ." 1fr "lead stage pile" auto "lead stage caption" auto "lead stage ." 1fr / minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: clamp(36px, 5.4vw, 104px);
+  width: min(1500px, 100%);
+}
+
+/* ---------- Globe ---------- */
+
+.mr-stage { grid-area: stage; align-self: center; position: relative; width: var(--globe-size); aspect-ratio: 1; }
+
+.mr-stage canvas {
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  scale: 0.94;
+  touch-action: pan-y;
+  transition: opacity 0.9s, scale 1.6s var(--out);
+}
+
+.mr-stage.is-ready canvas { opacity: 1; scale: 1; }
+.mr-stage canvas.can-grab { cursor: grab; }
+.mr-stage canvas.can-pick { cursor: pointer; }
+.mr-stage canvas.is-grabbing { cursor: grabbing; }
+
+.mr-stage__shadow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: calc(var(--globe, 94%) * 0.97);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% -50%;
+  box-shadow: 0 46px 80px -28px rgb(22 52 88 / 0.5), 0 0 90px rgb(109 178 251 / 0.3);
+}
+
+/* Only if 3D can't start: a plain ball, and the photos still work */
+.mr-stage.is-flat .mr-stage__shadow { background: radial-gradient(circle at 34% 24%, #fff, #e8f1fb 45%, #9fc0e2); }
+
+.mr-tip {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  top: 0;
+  padding: 7px 14px 8px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.mr-tip.is-on { opacity: 1; }
+
+/* ---------- The photo: a framed print, with the last two just showing behind it ---------- */
+
+.mr-pile {
+  grid-area: pile;
+  position: relative;
+  z-index: 2;
+  justify-self: end;
+  width: min(100%, 100svh - 376px, 400px);
+  min-width: 230px;
+  margin-top: 26px;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+/* hero.js sets --size, --mat (its white border), --y and --scale; while a photo flies it drives the box directly */
+.mr-photo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size);
+  height: var(--size);
+  padding: var(--mat);
+  overflow: hidden;
+  border-radius: 3px;
+  background: #fff;
+  translate: -50% -50%;
+  transform: translateY(var(--y, 0)) scale(var(--scale, 1));
+  box-shadow: 0 34px 60px -26px rgb(22 46 76 / 0.5), 0 2px 8px rgb(22 46 76 / 0.12);
+  transition: transform 0.9s var(--out), opacity 0.6s;
+}
+
+.mr-photo.is-waiting { opacity: 0; transform: translateY(5%); }
+.mr-photo.is-flying { transition: none; will-change: transform, width, height; }
+.mr-photo img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; background: #dbe6f1; filter: grayscale(1) contrast(1.04); }
+
+/* ---------- Words ---------- */
+
+.mr-lead { grid-area: lead; align-self: center; position: relative; z-index: 2; }
+
+.mr-lead > p {
+  max-width: 13.5em;
+  font-size: clamp(1.375rem, 1.72vw, 2rem);
+  font-weight: 300;
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+
+.mr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: clamp(22px, 3.4vh, 34px); }
+
+.mr-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 28px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff !important;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 16px 28px -16px rgb(18 20 20 / 0.7);
+  transition: background 0.3s, box-shadow 0.4s;
+}
+
+.mr-button:hover { background: #2b3136; box-shadow: 0 20px 32px -16px rgb(18 20 20 / 0.8); }
+
+.mr-spin { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0; border: 0; background: none; white-space: nowrap; }
+.mr-spin span { padding: 4px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size 0.35s var(--out); }
+.mr-spin:hover span { background-size: 0 1px; }
+.mr-spin svg { width: 18px; transition: rotate 0.8s var(--out); }
+.mr-spin:hover svg { rotate: 180deg; }
+
+.mr-caption {
+  grid-area: caption;
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-self: end;
+  width: min(100%, 100svh - 376px, 400px);
+  min-width: 230px;
+  margin-top: clamp(14px, 2.2vh, 22px);
+}
+
+.mr-caption__word { font-size: clamp(2.125rem, 2.9vw, 3.125rem); font-weight: 300; line-height: 1.2; white-space: nowrap; clip-path: inset(-20% 100% -20% -5%); }
+.mr-caption__line, .mr-caption__credit { grid-column: 1 / -1; color: var(--ink-soft); opacity: 0; transition: opacity 0.15s; }
+.mr-caption__line { font-size: 1.0625rem; }
+.mr-caption__credit { font-size: 0.8125rem; line-height: 1.6; }
+.mr-caption__credit:empty { display: none; }
+
+.mr-caption.is-in .mr-caption__word { clip-path: inset(-20% -5% -20% -5%); transition: clip-path 0.8s cubic-bezier(0.4, 0, 0.3, 1); }
+.mr-caption.is-in .mr-caption__line { opacity: 1; transition: opacity 0.5s 0.35s; }
+.mr-caption.is-in .mr-caption__credit { opacity: 1; transition: opacity 0.5s 0.55s; }
+
+.mr-caption__nav { display: flex; gap: 2px; margin-right: -11px; }
+
+.mr-caption__nav button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transition: background 0.25s, color 0.25s;
+}
+
+.mr-caption__nav button:hover { background: var(--ink); color: #fff; }
+.mr-caption__nav svg { width: 24px; stroke-width: 1.4; }
+
+/* ---------- Tablets: globe and photo side by side, words underneath ---------- */
+
+@media (max-width: 1080px) {
+  .mr-main {
+    --globe-size: min(50vw, 560px);
+    flex: none;
+    margin: auto 0;
+    padding: 28px 0;
+    grid-template: "stage ." 1fr "stage pile" auto "stage caption" auto "stage ." 1fr "lead lead" auto / auto minmax(0, 1fr);
+  }
+  .mr-pile, .mr-caption { width: min(100%, 340px); }
+  .mr-lead { margin-top: 44px; text-align: center; }
+  .mr-lead > p { max-width: 25em; margin: 0 auto; text-wrap: balance; }
+  .mr-actions { justify-content: center; }
+}
+
+@media (max-width: 860px) {
+  .mr-nav { --notch: 212px; height: 50px; }
+  .mr-nav__partner span { font-size: 1rem; }
+  .mr-nav__search { right: 10px; top: 5px; }
+  .mr-nav__toggle { display: block; height: 100%; padding: 0 16px; border: 0; background: none; }
+
+  .mr-nav__links {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: calc(100% + 8px);
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    padding: 12px 26px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 30px 60px -24px rgb(22 46 76 / 0.5);
+    font-size: 1.1875rem;
+  }
+
+  .mr-nav__links a { padding: 11px 0; background: none; }
+  .mr-nav.is-open .mr-nav__links { display: flex; }
+
+  .mr-title { font-size: min(10vw, 5rem); }
+}
+
+/* ---------- Phones: one column ---------- */
+
+@media (max-width: 640px) {
+  .mr-main { --globe-size: min(68vw, 400px); padding-top: 20px; grid-template: "stage" auto "pile" auto "caption" auto "lead" auto / minmax(0, 1fr); justify-items: center; }
+  .mr-pile, .mr-caption { justify-self: center; width: min(66vw, 340px); }
+  .mr-pile { margin-top: 46px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-hero *, .mr-hero *::before { animation: none !important; transition-duration: 0.01s !important; transition-delay: 0s !important; }
+}

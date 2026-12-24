@@ -1,0 +1,342 @@
+/* Everything is scoped to .mo-hero, so it won't touch the rest of the site. */
+.mo-hero {
+  --ink: #0d0e0e;
+  --soft: #4b5052;
+  --pink: #f5729b;
+  --blue: #86b3e2;
+  --sand: #ecd9bd;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --card: clamp(210px, min(29vw, 40svh), 470px); /* width of the front photo */
+  --word: min(10.2vw, 18.5svh);                  /* size of MOTHER in the logo; the whole logo is 8.65 times as wide */
+  --cap: 0.72em;                                 /* height of Lato's capitals */
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(14px, 2.6vh, 26px) clamp(20px, 4vw, 64px) clamp(24px, 4vh, 44px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #fdfbf8;
+  color: var(--ink);
+  font: 400 1.0625rem/1.4 Lato, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mo-hero, .mo-hero *, .mo-hero *::before, .mo-hero *::after { box-sizing: border-box; }
+.mo-hero :is(p, h1) { margin: 0; }
+.mo-hero a { color: inherit; }
+.mo-hero button { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.mo-hero :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.mo-hero svg { display: block; width: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Background ---------- */
+
+/* A soft glow behind the photos in the colour of the front one; hero.js changes data-colour and the colour fades across */
+@property --mo-glow { syntax: "<color>"; inherits: true; initial-value: #ff7fa6; }
+.mo-hero { transition: --mo-glow 1.6s ease; }
+.mo-hero[data-colour="pink"] { --mo-glow: #ff7fa6; }
+.mo-hero[data-colour="blue"] { --mo-glow: #6db2fb; }
+.mo-hero[data-colour="sand"] { --mo-glow: #fbbd78; }
+
+.mo-hero::before, .mo-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 78%, transparent);
+  mask: linear-gradient(#000 78%, transparent); /* no visible line where the next section begins */
+}
+.mo-hero::before {
+  background: radial-gradient(ellipse 72% 78% at 50% 50%,
+    rgb(from var(--mo-glow) r g b / 0.36), rgb(from var(--mo-glow) r g b / 0.3) 24%, rgb(from var(--mo-glow) r g b / 0.18) 50%,
+    rgb(from var(--mo-glow) r g b / 0.07) 76%, rgb(from var(--mo-glow) r g b / 0));
+}
+/* The world map from her site, very faint, from edge to edge; hero.js draws it */
+.mo-map {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: max(108%, 900px) !important;
+  translate: -50% -50%;
+  fill: var(--mo-glow) !important;
+  stroke: none !important;
+  opacity: 0.17;
+  -webkit-mask: linear-gradient(transparent 14%, #000 46%, #000 72%, transparent 96%);
+  mask: linear-gradient(transparent 14%, #000 46%, #000 72%, transparent 96%); /* clear behind the logo and the text below */
+  pointer-events: none;
+}
+
+/* Fine paper grain, so the glow looks printed */
+.mo-hero::after {
+  opacity: 0.4;
+  mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Menu ---------- */
+
+/* A bar of frosted glass; the photo colours shine through it */
+.mo-nav {
+  --glass: linear-gradient(rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.42));
+  --glass-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.75), 0 0 0 1px rgb(41 47 47 / 0.05), 0 14px 34px -14px rgb(52 30 34 / 0.24);
+  position: relative;
+  z-index: 10;
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.mo-nav__links {
+  grid-column: 2;
+  position: relative;
+  display: flex;
+  padding: 5px;
+  border-radius: 99px;
+  background: var(--glass);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+}
+.mo-nav a {
+  position: relative;
+  padding: 0 clamp(13px, 1.45vw, 24px);
+  border-radius: 99px;
+  color: #565c5d;
+  font-size: 1rem;
+  line-height: 42px;
+  letter-spacing: 0.035em;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.mo-nav a:is(:hover, :focus-visible, [aria-current]) { color: var(--ink); }
+.mo-nav :focus-visible { outline-offset: -1px; }
+
+/* The white highlight: rests on the current page and glides to the link being pointed at (hero.js) */
+.mo-nav__mark {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 0;
+  height: 42px;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(52 30 34 / 0.1), 0 5px 14px -5px rgb(52 30 34 / 0.24);
+  transition: transform 0.5s var(--out), width 0.5s var(--out);
+}
+/* A small dot in the photo's colour under the current page */
+.mo-nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--mo-glow);
+}
+.mo-nav__toggle { display: none; }
+
+.mo-nav .mo-nav__partner {
+  grid-column: 3;
+  justify-self: end;
+  padding: 0 26px;
+  background: var(--ink);
+  box-shadow: 0 14px 28px -14px rgb(41 24 28 / 0.6);
+  color: #fff;
+  font-size: 0.9375rem;
+  line-height: 52px;
+  white-space: nowrap;
+  transition: background 0.3s, box-shadow 0.4s;
+}
+.mo-nav .mo-nav__partner:hover { background: #343839; box-shadow: 0 18px 32px -14px rgb(41 24 28 / 0.75); }
+.mo-nav .mo-nav__partner:focus-visible { outline-offset: 3px; }
+
+/* ---------- Name, photo and the two small texts ---------- */
+
+.mo-main {
+  flex: 1;
+  display: grid;
+  grid-template: "title title title" auto "left show right" auto / 1fr auto 1fr;
+  align-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 1500px;
+  padding: clamp(10px, 2.4vh, 28px) 0;
+}
+
+/* The logo, in the live site's proportions: Lato Light, EVOLUTION half the size of MOTHER, #292f2f */
+.mo-title {
+  grid-area: title;
+  justify-self: center;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: baseline;
+  height: var(--cap);
+  margin-bottom: calc(var(--word) * -0.36) !important; /* the photo starts halfway up the letters */
+  color: #292f2f;
+  font-size: var(--word);
+  font-weight: 300;
+  line-height: var(--cap);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.mo-title span { display: block; }
+.mo-title__mother { --from: -70vw; letter-spacing: 0.0901em; }
+.mo-title__evolution { --from: 70vw; position: relative; top: -0.055em; font-size: 0.4955em; letter-spacing: 0.1818em; }
+.mo-title__evolution small { font-size: 0.7em; letter-spacing: 0; }
+
+.mo-side { max-width: 13.5em; text-align: center; text-wrap: balance; }
+.mo-side--left { grid-area: left; justify-self: start; margin-left: 8% !important; }
+.mo-side--right { grid-area: right; justify-self: end; margin-right: 8% !important; }
+.mo-side span { display: block; margin-top: 8px; color: var(--soft); font-size: 0.8125em; }
+
+/* Next to the photos they are large and light, in the middle of the space between the photos and the edge */
+@media (min-width: 1001px) {
+  .mo-side { justify-self: center; font-size: clamp(1.1875rem, 1.65vw, 2rem); font-weight: 300; line-height: 1.35; }
+  .mo-side--left { margin: 0 calc(var(--card) * 0.36) 0 0 !important; }
+  .mo-side--right { margin: 0 0 0 calc(var(--card) * 0.36) !important; }
+  .mo-side span { margin: 0.7em -1em 0; font-size: max(0.875rem, 0.6em); font-weight: 400; }
+}
+
+/* ---------- The photos ---------- */
+
+.mo-show { grid-area: show; position: relative; width: var(--card); }
+.mo-cards { position: relative; z-index: 1; aspect-ratio: 5 / 7; }
+
+/* hero.js moves a card between these three places */
+.mo-card { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: var(--colour); box-shadow: 0 28px 60px -28px rgb(52 30 34 / 0.38); transition: translate 0.4s var(--out); }
+.mo-card.is-front { z-index: 3; }
+.mo-card.is-left { transform: translate(-30%, 2%) rotate(-5deg) scale(0.76); }
+.mo-card.is-right { transform: translate(30%, 2%) rotate(4deg) scale(0.76); }
+.mo-card:is(.is-left, .is-right) { cursor: pointer; }
+.mo-card.is-left:hover { translate: -14px; }
+.mo-card.is-right:hover { translate: 14px; }
+
+.mo-card[data-colour="pink"] { --colour: var(--pink); }
+.mo-card[data-colour="blue"] { --colour: var(--blue); }
+.mo-card[data-colour="sand"] { --colour: var(--sand); }
+
+/* The photo is printed onto the colour and melts into it at the top, where the big letters are */
+.mo-card img {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 86%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  opacity: 0.9; /* lets a little of the colour into the shadows */
+  -webkit-mask: linear-gradient(transparent, rgb(0 0 0 / 0.12) 9%, rgb(0 0 0 / 0.5) 20%, #000 38%);
+  mask: linear-gradient(transparent, rgb(0 0 0 / 0.12) 9%, rgb(0 0 0 / 0.5) 20%, #000 38%);
+}
+
+/* Wide enough for the longest job title, even when the photo is narrower */
+.mo-bar { --bar: max(100%, min(312px, 100vw - 40px)); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: var(--bar); margin: 8px calc((100% - var(--bar)) / 2) 0; font-size: 1rem; white-space: nowrap; }
+.mo-bar [data-next] { justify-self: end; }
+.mo-bar button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; transition: background 0.2s; }
+.mo-bar button:hover { background: rgb(13 14 14 / 0.07); }
+.mo-bar [data-prev] { margin-left: -9px; }
+.mo-bar [data-next] { margin-right: -9px; }
+
+/* ---------- Underneath ---------- */
+
+.mo-foot { max-width: 40em; text-align: center; color: var(--soft); text-wrap: balance; }
+.mo-links { display: flex; justify-content: center; gap: 28px; margin-top: 12px !important; color: var(--ink); }
+.mo-links a { padding: 6px 0; font-weight: 700; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.mo-links a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Low windows ---------- */
+
+@media (min-width: 1001px) and (max-height: 740px) {
+  .mo-hero { --card: clamp(180px, 34svh, 252px); padding-block: 12px 18px; }
+}
+
+/* ---------- Tablets and phones: one column ---------- */
+
+@media (max-width: 1000px) {
+  .mo-hero { --pad: clamp(20px, 4vw, 64px); --card: min(62vw, 37svh); --word: calc((100vw - 2 * var(--pad)) / 8.65); }
+
+  .mo-main { flex: none; grid-template: "title" auto "show" auto "right" auto "left" auto / 1fr; justify-items: center; }
+  .mo-side--right { justify-self: center; max-width: 21em; margin: 22px 0 0 !important; }
+  .mo-side--left { justify-self: center; max-width: none; margin: 18px 0 0 !important; }
+  .mo-foot { margin-top: 22px; }
+}
+
+@media (max-width: 620px) {
+  .mo-hero { font-size: 1rem; }
+}
+
+/* The links fold into a menu as soon as they no longer fit beside the button */
+@media (max-width: 840px) {
+  .mo-nav { display: flex; justify-content: space-between; }
+  .mo-nav .mo-nav__toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 18px 0 20px;
+    border-radius: 99px;
+    background: var(--glass);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    font-size: 0.9375rem;
+    letter-spacing: 0.035em;
+  }
+  /* Two lines that turn into a cross */
+  .mo-nav__toggle i { position: relative; width: 18px; height: 8px; }
+  .mo-nav__toggle i::before, .mo-nav__toggle i::after { content: ""; position: absolute; left: 0; width: 100%; height: 1.5px; border-radius: 2px; background: currentColor; transition: transform 0.4s var(--out); }
+  .mo-nav__toggle i::before { top: 0; }
+  .mo-nav__toggle i::after { bottom: 0; }
+  .mo-nav.is-open .mo-nav__toggle i::before { transform: translateY(3.25px) rotate(45deg); }
+  .mo-nav.is-open .mo-nav__toggle i::after { transform: translateY(-3.25px) rotate(-45deg); }
+
+  .mo-nav__links {
+    position: absolute;
+    top: 54px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 10px 24px;
+    border-radius: 24px;
+    background: rgb(255 255 255 / 0.86);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+    transform-origin: 0 0;
+    transition: opacity 0.25s, transform 0.45s var(--out), visibility 0s 0.25s;
+  }
+  .mo-nav.is-open .mo-nav__links { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .mo-nav__links a { padding: 0; border-radius: 6px; font-size: 1.375rem; font-weight: 300; line-height: 54px; letter-spacing: 0.02em; color: var(--ink); }
+  .mo-nav__links a + a { border-top: 1px solid rgb(41 47 47 / 0.09); }
+  .mo-nav a[aria-current]::after { top: 50%; bottom: auto; left: auto; right: 4px; width: 7px; height: 7px; margin: -3.5px 0 0; }
+  .mo-nav__mark { display: none; }
+  .mo-nav .mo-nav__partner { padding: 0 20px; line-height: 44px; }
+}
+
+/* ---------- Arrival ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .mo-title span { animation: mo-meet 1.9s var(--out) backwards; } /* the two halves slide in and meet, as on the site */
+  .mo-nav { animation: mo-drop 1.1s 0.3s var(--out) backwards; }
+  .mo-cards { animation: mo-rise 1.1s 0.08s var(--out) backwards; }
+  .mo-hero:not(.is-moving) .mo-card:is(.is-left, .is-right) { animation: mo-tuck 1.2s 0.5s var(--out) backwards; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-nav, .mo-nav *, .mo-nav *::before, .mo-nav *::after { transition: none !important; }
+}
+
+@keyframes mo-drop { from { opacity: 0; transform: translateY(-18px); } }
+@keyframes mo-rise { from { opacity: 0; transform: translateY(36px); } }
+@keyframes mo-meet { from { transform: translateX(var(--from)); } }
+@keyframes mo-tuck { from { transform: scale(0.76); } }

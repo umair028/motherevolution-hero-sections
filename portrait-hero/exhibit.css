@@ -1,0 +1,145 @@
+/* Exhibit section, made to follow the hero. Everything is scoped to .mo-exhibit. */
+@property --mo-glow { syntax: "<color>"; inherits: true; initial-value: #ff7fa6; }
+
+.mo-exhibit {
+  --ink: #0d0e0e;
+  --soft: #4b5052;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --edge: 6vw;                               /* lines up with the logo in the hero */
+  --print: clamp(230px, 46svh, 470px);       /* height of a large photo; everything else follows */
+
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr); /* the photos start where the words end */
+  align-items: center;
+  padding: clamp(64px, 11vh, 120px) 0 clamp(72px, 12vh, 132px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #fdfbf8;
+  color: var(--ink);
+  font: 400 1.0625rem/1.45 Lato, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: --mo-glow 1.4s ease;
+}
+.mo-exhibit[data-colour="pink"] { --mo-glow: #ff7fa6; }
+.mo-exhibit[data-colour="blue"] { --mo-glow: #6db2fb; }
+.mo-exhibit[data-colour="sand"] { --mo-glow: #fbbd78; }
+
+/* The hero's glow, quieter: light falling on the wall */
+.mo-exhibit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 58% 62% at 62% 46%,
+    rgb(from var(--mo-glow) r g b / 0.24), rgb(from var(--mo-glow) r g b / 0.14) 40%, rgb(from var(--mo-glow) r g b / 0.05) 72%, rgb(from var(--mo-glow) r g b / 0));
+  -webkit-mask: linear-gradient(transparent, #000 26%, #000 74%, transparent);
+  mask: linear-gradient(transparent, #000 26%, #000 74%, transparent); /* no lines between this section and its neighbours */
+}
+
+.mo-exhibit, .mo-exhibit *, .mo-exhibit *::before, .mo-exhibit *::after { box-sizing: border-box; }
+.mo-exhibit :is(h2, h3, p, ul, li) { margin: 0; padding: 0; list-style: none; }
+.mo-exhibit a { color: inherit; }
+.mo-exhibit :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+/* ---------- The words on the left ---------- */
+
+.mo-exhibit__text { position: relative; z-index: 2; padding: 0 clamp(12px, 1.4vw, 28px) 0 var(--edge); }
+.mo-exhibit h2 { color: #292f2f; font-size: clamp(2.5rem, 4.1vw, 5rem); font-weight: 300; line-height: 1.04; letter-spacing: 0.05em; white-space: nowrap; }
+.mo-exhibit h2 span { display: block; }
+.mo-exhibit sup { font-size: 0.3em; line-height: 0; vertical-align: 1.35em; letter-spacing: 0; }
+.mo-exhibit__lead { margin-top: 1.1em !important; font-size: clamp(1.125rem, 1.3vw, 1.5rem); font-weight: 300; line-height: 1.4; }
+.mo-exhibit__by { margin-top: 1.3em !important; color: var(--soft); font-size: 0.9375rem; }
+.mo-exhibit__link { display: inline-block; margin-top: 1.5em; padding: 6px 0; font-weight: 700; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.mo-exhibit__link:hover { text-decoration-thickness: 2px; }
+
+.mo-exhibit__move { display: flex; gap: 10px; margin-top: clamp(24px, 4.5vh, 48px); }
+.mo-exhibit__move button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.6));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.8), 0 0 0 1px rgb(41 47 47 / 0.06), 0 10px 24px -10px rgb(52 30 34 / 0.28);
+  color: inherit;
+  cursor: pointer;
+  transition: box-shadow 0.3s;
+}
+.mo-exhibit__move button:hover { box-shadow: 0 0 0 1px rgb(41 47 47 / 0.16), 0 12px 26px -10px rgb(52 30 34 / 0.4); }
+.mo-exhibit__move svg { display: block; width: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- The wall ---------- */
+
+.mo-exhibit__wall {
+  overflow: auto hidden;
+  scrollbar-width: none;
+  cursor: grab;
+  overscroll-behavior-x: contain;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 5%);
+  mask: linear-gradient(90deg, transparent, #000 5%); /* photos fade away before they reach the words */
+}
+.mo-exhibit__wall::-webkit-scrollbar { display: none; }
+.mo-exhibit__wall.is-held { cursor: grabbing; user-select: none; }
+.mo-exhibit__wall:focus-visible { outline-offset: -4px; }
+.mo-exhibit__wall ul { display: flex; align-items: center; gap: clamp(36px, 4.2vw, 84px); width: max-content; padding: 24px var(--edge) 76px 3.4vw !important; }
+
+.mo-work { --size: 1; position: relative; flex: none; width: calc(var(--print) * var(--size) * 4 / 3 + 2 * var(--border)); --border: clamp(20px, 2.1vw, 36px); }
+.mo-work:nth-child(even) { --size: 0.76; }
+
+/* A thin black frame with a white border around the photo, like the ones in the exhibit */
+.mo-work__frame {
+  padding: calc(var(--border) - 6px);
+  border: 6px solid #1c1d1d;
+  background: linear-gradient(160deg, #fff, #f8f6f3);
+  box-shadow: inset 0 2px 7px rgb(0 0 0 / 0.16), 0 2px 4px rgb(52 30 34 / 0.18), 0 34px 54px -26px rgb(52 30 34 / 0.5);
+}
+.mo-work img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #ecebe8;
+  filter: grayscale(1) contrast(0.94) brightness(1.04);
+  transition: filter 0.9s ease;
+  -webkit-user-drag: none;
+}
+/* Black and white like the hero; the one you are looking at turns to colour */
+.mo-work.is-lit img, .mo-work:hover img { filter: none; }
+
+/* The small label next to a work in a museum */
+.mo-work__label { position: absolute; top: calc(100% + 18px); left: 0; right: 0; color: var(--soft); font-size: 0.9375rem; line-height: 1.4; }
+.mo-work__label h3 { color: var(--ink); font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
+
+/* Swiping always stops with a photo fully in view */
+@media (pointer: coarse) {
+  .mo-exhibit__wall:not(.is-gliding) { scroll-snap-type: x mandatory; scroll-padding-left: 3.4vw; }
+  .mo-work { scroll-snap-align: start; }
+}
+
+/* ---------- Tablets and phones ---------- */
+
+@media (max-width: 900px) {
+  .mo-exhibit { --edge: clamp(20px, 4vw, 64px); --print: min(56vw, 44svh); display: block; padding: 56px 0 64px; }
+  .mo-exhibit__text { padding: 0 var(--edge); }
+  .mo-exhibit h2 { font-size: clamp(2.375rem, 11vw, 4rem); }
+  .mo-exhibit__lead { font-size: 1.1875rem; }
+  .mo-exhibit__move { position: absolute; right: var(--edge); bottom: 0; }
+  .mo-exhibit__wall { margin-top: 20px; scroll-padding-left: var(--edge) !important; -webkit-mask: none; mask: none; }
+  .mo-exhibit__wall ul { gap: 28px; padding-left: var(--edge) !important; }
+  .mo-work { --border: 18px; }
+  .mo-work:nth-child(even) { --size: 0.84; }
+}
+
+/* ---------- Arrival: the works are hung one after the other ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .mo-exhibit :is(.mo-exhibit__text, .mo-work) { transition: opacity 1s var(--out), transform 1.2s var(--out); transition-delay: calc(var(--n, 0) * 0.13s); }
+  .mo-exhibit.is-waiting :is(.mo-exhibit__text, .mo-work) { opacity: 0; transform: translateY(44px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mo-exhibit, .mo-exhibit * { transition: none !important; }
+}
